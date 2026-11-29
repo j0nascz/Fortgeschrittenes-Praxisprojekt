@@ -195,16 +195,6 @@ $$
 }
 $$
 
-For (\beta\_1=1{,}3):
-
-$$
-\boxed{
-\frac{Odds(AKI=1\mid X+1)}
-{Odds(AKI=1\mid X)}
-=e^{1{,}3}\approx 3{,}67
-}
-$$
-
 ## 3. METHODS
 
 ### models

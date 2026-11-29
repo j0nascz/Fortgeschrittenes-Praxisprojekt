@@ -458,11 +458,43 @@ knitr::include_graphics(plot_path("assets/logistic_regression_unadjusted"))
 
 ## Odds Ratio Interpretation
 
-```{r}
-#| out-width: "78%"
-#| fig-align: center
-knitr::include_graphics(plot_path("sensitivity"))
-```
+**Odds for protein intake (X):**
+
+$$
+Odds(AKI=1\mid X)
+=
+\frac{P(AKI=1\mid X)}
+{1-P(AKI=1\mid X)}
+$$
+
+**Odds for protein intake (X+1):**
+
+$$
+Odds(AKI=1\mid X+1)
+=
+\frac{P(AKI=1\mid X+1)}
+{1-P(AKI=1\mid X+1)}
+$$
+
+Ratio of Odds:
+
+$$
+\boxed{
+\frac{Odds(AKI=1\mid X+1)}
+{Odds(AKI=1\mid X)}
+=e^{\beta_1}
+}
+$$
+
+For (\beta\_1=1{,}3):
+
+$$
+\boxed{
+\frac{Odds(AKI=1\mid X+1)}
+{Odds(AKI=1\mid X)}
+=e^{1{,}3}\approx 3{,}67
+}
+$$
 
 ## Forest Plot (including Sensitivity analyses (best vs worst case))
 
