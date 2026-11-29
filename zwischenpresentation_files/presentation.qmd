@@ -90,6 +90,7 @@ In our project, we investigate the **relationship between protein intake during 
 
 ## Key clinical and study-design concepts clarify our analysis {.terms-slide}
 
+```{=html}
 <style>
 .reveal .slides section.terms-slide {
   padding: 42px 85px 65px !important;
@@ -132,45 +133,43 @@ In our project, we investigate the **relationship between protein intake during 
   color: #111111 !important;
 }
 </style>
+```
 
-::::: columns
-::: {.column width="48%"}
-
-::: {.term}
+::::::::::: columns
+::::::: {.column width="48%"}
+::: term
 **AKI — Acute Kidney Injury**
 
 A sudden deterioration in kidney function, often detected by increased blood creatinine.
 :::
 
-::: {.term}
+::: term
 **CPB — Cardiopulmonary Bypass**
 
 A heart-lung machine temporarily maintains blood circulation and oxygenation during cardiac surgery.
 :::
 
-::: {.term}
+::: term
 **SBP — Systolic Blood Pressure**
 
 Blood pressure when the heart contracts. We use the **minimum SBP recorded during surgery**.
 :::
 
-::: {.term}
+::: term
 **Study Design**
 
 The original trial was **prospective and randomized** (selenium vs. placebo). Our protein–AKI analysis is **observational and post-hoc**.
 :::
+:::::::
 
-:::
-
-::: {.column width="52%"}
-
-::: {.term}
+::::: {.column width="52%"}
+::: term
 **Competing Risk**
 
 Death before AKI prevents its subsequent occurrence and complicates outcome analysis.
 :::
 
-::: {.term}
+::: term
 **Artificial Protein Intake vs. Oral Feeding**
 
 **Artificial:** Protein delivered through nutritional support rather than normal eating.
@@ -179,13 +178,12 @@ Death before AKI prevents its subsequent occurrence and complicates outcome anal
 
 The **treating physician determined the feeding approach** based on the patient's clinical condition; it was not randomized.
 :::
-
-:::
 :::::
+:::::::::::
 
 ## Study population — Selection flowchart
 
-::: {.flow-intro}
+::: flow-intro
 The original study was conducted from **2015 to 2021** at **23 centers in Germany and Canada (1416 patients)** to test whether **high-dose selenium could prevent postoperative organ dysfunction and death in high-risk patients undergoing cardiac surgery**.
 :::
 
@@ -209,7 +207,7 @@ Is **artificial protein intake during ICU days 1–4** associated with **new acu
 
 - Mean artificial protein intake, ICU days 1–4
 - Alternative: protein intake on day 4
-- Exclusive oral feeding days to consider 
+- Exclusive oral feeding days to consider
 :::
 
 ::: {.column width="52%"}
@@ -222,7 +220,7 @@ Is **artificial protein intake during ICU days 1–4** associated with **new acu
 :::::
 
 ::: timeline
-**Days 1–4: ** protein exposure　→　**Day 5 onward: ** AKI observation
+**Days 1–4:** protein exposure　→　**Day 5 onward:** AKI observation
 :::
 
 ## Study population — AKI and ICU mortality
@@ -279,9 +277,9 @@ knitr::include_graphics(plot_path("confounders"))
 knitr::include_graphics(plot_path("dag"))
 ```
 
-
 ## ICU death and oral feeding complicate interpretation of the protein–AKI association {.clinical-context-slide}
 
+```{=html}
 <style>
 .reveal .slides section.clinical-context-slide {
   font-size: 23px !important;
@@ -355,10 +353,10 @@ knitr::include_graphics(plot_path("dag"))
   color: #444444;
 }
 </style>
+```
 
 ::::: columns
 ::: {.column width="48%"}
-
 **COMPETING EVENT: ICU DEATH**
 
 ```{r}
@@ -434,11 +432,9 @@ if (n_missing > 0) {
 - Death before AKI is a **competing event**.
 - Patients who die can no longer develop AKI afterward.
 - Ignoring this may bias the interpretation of AKI occurrence.
-
 :::
 
 ::: {.column width="52%"}
-
 **ORAL FEEDING AS CLINICAL INFORMATION**
 
 - Days on exclusive oral feeding may reflect **illness severity and recovery**.
@@ -449,19 +445,18 @@ if (n_missing > 0) {
 
 - Investigate the impact of ICU deaths through sensitivity analyses.
 - Examine oral-feeding information when assessing potential confounding.
-
 :::
 :::::
 
-## Logistic Regression Adjusted Model and Odds Ratio Interpretation
+## Logistic Regression Visualisation: Example Crude Modell for Primary Outcome
 
 ```{r}
 #| out-width: "91%"
 #| fig-align: center
-knitr::include_graphics(plot_path("forest"))
+knitr::include_graphics(plot_path("assets/logistic_regression_unadjusted"))
 ```
 
-## Sensitivity analyses
+## Odds Ratio Interpretation
 
 ```{r}
 #| out-width: "78%"
@@ -469,7 +464,7 @@ knitr::include_graphics(plot_path("forest"))
 knitr::include_graphics(plot_path("sensitivity"))
 ```
 
-## Forest Plot (including best vs worst case)
+## Forest Plot (including Sensitivity analyses (best vs worst case))
 
 ```{r}
 #| out-width: "91%"
