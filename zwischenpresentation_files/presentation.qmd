@@ -28,7 +28,7 @@ execute:
   message: false
 ---
 
-{r}
+```{r}
 #| include: false
 # Use the existing project setup and existing assets/ mappings.
 source("../R/Packages.R", local = TRUE)
@@ -60,10 +60,11 @@ data <- data %>%
     Duration_of_CPB_Median,
     .after = ES2_Median
   )
+```
 
-Protein Intake and Acute Kidney Injury
+## Protein Intake and Acute Kidney Injury {.cover}
 
-Fortgeschrittenes Praxisprojekt · LMU Munich
+**Fortgeschrittenes Praxisprojekt · LMU Munich**
 
 Intermediate Presentation · 4 December 2026
 
@@ -71,23 +72,23 @@ Intermediate Presentation · 4 December 2026
 
 <small>Project partner: Wolfgang Hartl</small>
 
-Background — Protein Intake and Kidney Function
+## Background — Protein Intake and Kidney Function
 
-In our project, we investigate the relationship between protein intake during intensive care treatment and the subsequent development of acute kidney injury (AKI) in cardiac surgery patients.
+::: question
+In our project, we investigate the **relationship between protein intake during intensive care treatment and the subsequent development of acute kidney injury (AKI)** in cardiac surgery patients.
+:::
 
-CLINICAL CONTEXT
+**CLINICAL CONTEXT**
 
-Acute kidney injury (AKI) is an important complication following cardiac surgery.
+- Acute kidney injury (AKI) is an important complication following cardiac surgery.
+- Nutritional support, including protein supplementation, is part of intensive care treatment.
 
-Nutritional support, including protein supplementation, is part of intensive care treatment.
+**CLINICAL UNCERTAINTY**
 
-CLINICAL UNCERTAINTY
+- Higher protein intake may support recovery in critically ill patients.
+- However, its potential benefits and risks for kidney function remain debated.
 
-Higher protein intake may support recovery in critically ill patients.
-
-However, its potential benefits and risks for kidney function remain debated.
-
-Key clinical and study-design concepts clarify our analysis
+## Key clinical and study-design concepts clarify our analysis {.terms-slide}
 
 <style>
 .reveal .slides section.terms-slide {
@@ -132,70 +133,101 @@ Key clinical and study-design concepts clarify our analysis
 }
 </style>
 
-AKI — Acute Kidney Injury
+::::: columns
+::: {.column width="48%"}
+
+::: {.term}
+**AKI — Acute Kidney Injury**
 
 A sudden deterioration in kidney function, often detected by increased blood creatinine.
+:::
 
-CPB — Cardiopulmonary Bypass
+::: {.term}
+**CPB — Cardiopulmonary Bypass**
 
 A heart-lung machine temporarily maintains blood circulation and oxygenation during cardiac surgery.
+:::
 
-SBP — Systolic Blood Pressure
+::: {.term}
+**SBP — Systolic Blood Pressure**
 
-Blood pressure when the heart contracts. We use the minimum SBP recorded during surgery.
+Blood pressure when the heart contracts. We use the **minimum SBP recorded during surgery**.
+:::
 
-Study Design
+::: {.term}
+**Study Design**
 
-The original trial was prospective and randomized (selenium vs. placebo). Our protein–AKI analysis is observational and post-hoc.
+The original trial was **prospective and randomized** (selenium vs. placebo). Our protein–AKI analysis is **observational and post-hoc**.
+:::
 
-Competing Risk
+:::
+
+::: {.column width="52%"}
+
+::: {.term}
+**Competing Risk**
 
 Death before AKI prevents its subsequent occurrence and complicates outcome analysis.
+:::
 
-Artificial Protein Intake vs. Oral Feeding
+::: {.term}
+**Artificial Protein Intake vs. Oral Feeding**
 
-Artificial: Protein delivered through nutritional support rather than normal eating.
+**Artificial:** Protein delivered through nutritional support rather than normal eating.
 
-Oral: Nutrition consumed by mouth.
+**Oral:** Nutrition consumed by mouth.
 
-The treating physician determined the feeding approach based on the patient's clinical condition; it was not randomized.
+The **treating physician determined the feeding approach** based on the patient's clinical condition; it was not randomized.
+:::
 
-Study population — Selection flowchart
+:::
+:::::
 
-The original study was conducted from 2015 to 2021 at 23 centers in Germany and Canada (1416 patients) to test whether high-dose selenium could prevent postoperative organ dysfunction and death in high-risk patients undergoing cardiac surgery.
+## Study population — Selection flowchart
 
-{r}
+::: {.flow-intro}
+The original study was conducted from **2015 to 2021** at **23 centers in Germany and Canada (1416 patients)** to test whether **high-dose selenium could prevent postoperative organ dysfunction and death in high-risk patients undergoing cardiac surgery**.
+:::
+
+```{r}
 #| out-width: "100%"
 #| fig-align: center
 knitr::include_graphics(plot_path("flow"))
+```
 
-Research question
+## Research question
 
-Is artificial protein intake during ICU days 1–4 associated with new acute kidney injury (AKI) after day 4?
+::: question
+Is **artificial protein intake during ICU days 1–4** associated with **new acute kidney injury (AKI) after day 4**?
+:::
 
-Exposure and outcomes
+***Exposure and outcomes***
 
-PROTEIN EXPOSURE
+::::: columns
+::: {.column width="48%"}
+**PROTEIN EXPOSURE**
 
-Mean artificial protein intake, ICU days 1–4
+- Mean artificial protein intake, ICU days 1–4
+- Alternative: protein intake on day 4
+- Exclusive oral feeding days to consider 
+:::
 
-Alternative: protein intake on day 4
+::: {.column width="52%"}
+**AKI OUTCOMES**
 
-Exclusive oral feeding days to consider
+- **Primary:** new AKI after day 4 (`AKI_any`)
+- **Secondary:** AKI on days 5–6 (`AKI_any_early`)
+- ICU death before AKI requires separate consideration(**Competing bias**)
+:::
+:::::
 
-AKI OUTCOMES
+::: timeline
+**Days 1–4: ** protein exposure　→　**Day 5 onward: ** AKI observation
+:::
 
-Primary: new AKI after day 4 (AKI_any)
+## Study population — AKI and ICU mortality
 
-Secondary: AKI on days 5–6 (AKI_any_early)
-
-ICU death before AKI requires separate consideration(Competing bias)
-
-Days 1–4:  protein exposure　→　Day 5 onward:  AKI observation
-
-Study population — AKI and ICU mortality
-
-{r}
+```{r}
 #| echo: false
 # Use the already-loaded local dataset; no additional CSV or folders needed.
 stopifnot(
@@ -221,29 +253,34 @@ patient_table <- data.frame(
 )
 
 knitr::kable(patient_table, align = c("l", "c"))
+```
 
-Right Skewed Distribution of Artificial Protein Intake
+## Right Skewed Distribution of Artificial Protein Intake
 
-{r}
+```{r}
 #| out-width: "88%"
 #| fig-align: center
 knitr::include_graphics(plot_path("density"))
+```
 
-Oral Feeding , EUROSCORE II and CPB Duration May Be Associated With Protein Intake and AKI
+## Oral Feeding , EUROSCORE II and CPB Duration May Be Associated With Protein Intake and AKI {.subgroup-slide}
 
-{r}
+```{r}
 #| out-width: "70%"
 #| fig-align: center
 knitr::include_graphics(plot_path("confounders"))
+```
 
-Potential confounding — DAG
+## Potential confounding — DAG {.dag-slide}
 
-{r}
+```{r}
 #| out-width: "68%"
 #| fig-align: center
 knitr::include_graphics(plot_path("dag"))
+```
 
-ICU death and oral feeding complicate interpretation of the protein–AKI association
+
+## ICU death and oral feeding complicate interpretation of the protein–AKI association {.clinical-context-slide}
 
 <style>
 .reveal .slides section.clinical-context-slide {
@@ -319,9 +356,12 @@ ICU death and oral feeding complicate interpretation of the protein–AKI associ
 }
 </style>
 
-COMPETING EVENT: ICU DEATH
+::::: columns
+::: {.column width="48%"}
 
-{r}
+**COMPETING EVENT: ICU DEATH**
+
+```{r}
 #| echo: false
 #| results: asis
 
@@ -389,79 +429,88 @@ if (n_missing > 0) {
     n_missing
   ))
 }
+```
 
-Death before AKI is a competing event.
+- Death before AKI is a **competing event**.
+- Patients who die can no longer develop AKI afterward.
+- Ignoring this may bias the interpretation of AKI occurrence.
 
-Patients who die can no longer develop AKI afterward.
+:::
 
-Ignoring this may bias the interpretation of AKI occurrence.
+::: {.column width="52%"}
 
-ORAL FEEDING AS CLINICAL INFORMATION
+**ORAL FEEDING AS CLINICAL INFORMATION**
 
-Days on exclusive oral feeding may reflect illness severity and recovery.
+- Days on exclusive oral feeding may reflect **illness severity and recovery**.
+- The treating physician determined the feeding approach based on the patient's clinical condition.
+- Oral feeding is related to the amount of **artificial protein intake** administered.
 
-The treating physician determined the feeding approach based on the patient's clinical condition.
+**IMPLICATIONS FOR OUR ANALYSIS**
 
-Oral feeding is related to the amount of artificial protein intake administered.
+- Investigate the impact of ICU deaths through sensitivity analyses.
+- Examine oral-feeding information when assessing potential confounding.
 
-IMPLICATIONS FOR OUR ANALYSIS
+:::
+:::::
 
-Investigate the impact of ICU deaths through sensitivity analyses.
+## Logistic Regression Adjusted Model and Odds Ratio Interpretation
 
-Examine oral-feeding information when assessing potential confounding.
-
-Logistic Regression Adjusted Model and Odds Ratio Interpretation
-
-{r}
+```{r}
 #| out-width: "91%"
 #| fig-align: center
 knitr::include_graphics(plot_path("forest"))
+```
 
-Sensitivity analyses
+## Sensitivity analyses
 
-{r}
+```{r}
 #| out-width: "78%"
 #| fig-align: center
 knitr::include_graphics(plot_path("sensitivity"))
+```
 
-Forest Plot (including best vs worst case)
+## Forest Plot (including best vs worst case)
 
-{r}
+```{r}
 #| out-width: "91%"
 #| fig-align: center
 knitr::include_graphics(plot_path("best_worst"))
+```
 
-Oral Feeding Forest Plot
+## Oral Feeding Forest Plot
 
-{r}
+```{r}
 #| out-width: "91%"
 #| fig-align: center
 knitr::include_graphics(plot_path("oral"))
+```
 
-Multinomial Regression
+## Multinomial Regression
 
-{r}
+```{r}
 #| out-width: "91%"
 #| fig-align: center
 knitr::include_graphics(plot_path("multinomial"))
+```
 
-Interpretation and limitations
+## Interpretation and limitations {.interpretation-slide}
 
-{r}
+```{r}
 #| out-width: "91%"
 #| fig-align: center
 knitr::include_graphics(plot_path("interpretation"))
+```
 
-Discussion
+## Discussion {.discussion}
 
-01　Confounding
+**01　Confounding**
 
 Does our DAG adequately reflect severity of illness and clinical treatment decisions?
 
-02　Competing events
+**02　Competing events**
 
 How should death before AKI be handled beyond the worst-case analysis?
 
-03　Robustness
+**03　Robustness**
 
 Which sensitivity analyses are most informative given available variables?

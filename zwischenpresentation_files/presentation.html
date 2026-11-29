@@ -6,8 +6,8 @@
 <script src="presentation_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="presentation_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="presentation_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="presentation_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="presentation_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <title>Protein Intake and AKI — Intermediate Presentation</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -133,33 +133,31 @@
     <div class="slides">
 
 
-<section class="slide level2">
-
-<p>{r} #| include: false # Use the existing project setup and existing assets/ mappings. source(“../R/Packages.R”, local = TRUE) source(“R/figure_paths.R”, local = TRUE)</p>
-</section>
-<section id="keep-the-local-project-relative-dataset-path-already-in-use." class="title-slide slide level1 center">
-<h1>Keep the local, project-relative dataset path already in use.</h1>
-
-</section>
-
-<section id="no-patient-level-data-are-embedded-in-the-presentation." class="title-slide slide level1 center">
-<h1>No patient-level data are embedded in the presentation.</h1>
-<p>data &lt;- haven::read_sav(“../data/raw/Datenbank Praktikum FINAL.sav”)</p>
-<p>data &lt;- data %&gt;% select( PatientID, EuroScore2, ES2_Quart, ES2_Median, BMI, BMI_Median, BMI_Quart, Duration_of_cardiopulmonary_bypass_minutes, Duration_of_CPB_Quart, Duration_of_CPB_Median, SBP, SBP_Quart, days_onexclusive_oral_feeding, Protein_intake__d1_4, Protein_intake_per_kg_on_day4, AKI_any, AKI_any_early, AKI_any_sensitivity_worst_case, died_in_ICU ) %&gt;% mutate(died_in_ICU = ifelse(died_in_ICU == “Yes”, 1, 0)) %&gt;% relocate( Duration_of_cardiopulmonary_bypass_minutes, Duration_of_CPB_Quart, Duration_of_CPB_Median, .after = ES2_Median )</p>
-<p>Protein Intake and Acute Kidney Injury</p>
-<p>Fortgeschrittenes Praxisprojekt · LMU Munich</p>
+<section id="protein-intake-and-acute-kidney-injury" class="slide level2 cover">
+<h2>Protein Intake and Acute Kidney Injury</h2>
+<p><strong>Fortgeschrittenes Praxisprojekt · LMU Munich</strong></p>
 <p>Intermediate Presentation · 4 December 2026</p>
 <p><small>Aymen Feki · Ilyes Lihidheb · Jonas Ziegler · Tom Baumann · Yassine Ben Ahmed</small></p>
 <p><small>Project partner: Wolfgang Hartl</small></p>
-<p>Background — Protein Intake and Kidney Function</p>
-<p>In our project, we investigate the relationship between protein intake during intensive care treatment and the subsequent development of acute kidney injury (AKI) in cardiac surgery patients.</p>
-<p>CLINICAL CONTEXT</p>
-<p>Acute kidney injury (AKI) is an important complication following cardiac surgery.</p>
-<p>Nutritional support, including protein supplementation, is part of intensive care treatment.</p>
-<p>CLINICAL UNCERTAINTY</p>
-<p>Higher protein intake may support recovery in critically ill patients.</p>
-<p>However, its potential benefits and risks for kidney function remain debated.</p>
-<p>Key clinical and study-design concepts clarify our analysis</p>
+</section>
+<section id="background-protein-intake-and-kidney-function" class="slide level2">
+<h2>Background — Protein Intake and Kidney Function</h2>
+<div class="question">
+<p>In our project, we investigate the <strong>relationship between protein intake during intensive care treatment and the subsequent development of acute kidney injury (AKI)</strong> in cardiac surgery patients.</p>
+</div>
+<p><strong>CLINICAL CONTEXT</strong></p>
+<ul>
+<li>Acute kidney injury (AKI) is an important complication following cardiac surgery.</li>
+<li>Nutritional support, including protein supplementation, is part of intensive care treatment.</li>
+</ul>
+<p><strong>CLINICAL UNCERTAINTY</strong></p>
+<ul>
+<li>Higher protein intake may support recovery in critically ill patients.</li>
+<li>However, its potential benefits and risks for kidney function remain debated.</li>
+</ul>
+</section>
+<section id="key-clinical-and-study-design-concepts-clarify-our-analysis" class="slide level2 terms-slide">
+<h2>Key clinical and study-design concepts clarify our analysis</h2>
 <style>
 .reveal .slides section.terms-slide {
   padding: 42px 85px 65px !important;
@@ -202,50 +200,117 @@
   color: #111111 !important;
 }
 </style>
-<p>AKI — Acute Kidney Injury</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="term">
+<p><strong>AKI — Acute Kidney Injury</strong></p>
 <p>A sudden deterioration in kidney function, often detected by increased blood creatinine.</p>
-<p>CPB — Cardiopulmonary Bypass</p>
+</div>
+<div class="term">
+<p><strong>CPB — Cardiopulmonary Bypass</strong></p>
 <p>A heart-lung machine temporarily maintains blood circulation and oxygenation during cardiac surgery.</p>
-<p>SBP — Systolic Blood Pressure</p>
-<p>Blood pressure when the heart contracts. We use the minimum SBP recorded during surgery.</p>
-<p>Study Design</p>
-<p>The original trial was prospective and randomized (selenium vs.&nbsp;placebo). Our protein–AKI analysis is observational and post-hoc.</p>
-<p>Competing Risk</p>
+</div>
+<div class="term">
+<p><strong>SBP — Systolic Blood Pressure</strong></p>
+<p>Blood pressure when the heart contracts. We use the <strong>minimum SBP recorded during surgery</strong>.</p>
+</div>
+<div class="term">
+<p><strong>Study Design</strong></p>
+<p>The original trial was <strong>prospective and randomized</strong> (selenium vs.&nbsp;placebo). Our protein–AKI analysis is <strong>observational and post-hoc</strong>.</p>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="term">
+<p><strong>Competing Risk</strong></p>
 <p>Death before AKI prevents its subsequent occurrence and complicates outcome analysis.</p>
-<p>Artificial Protein Intake vs.&nbsp;Oral Feeding</p>
-<p>Artificial: Protein delivered through nutritional support rather than normal eating.</p>
-<p>Oral: Nutrition consumed by mouth.</p>
-<p>The treating physician determined the feeding approach based on the patient’s clinical condition; it was not randomized.</p>
-<p>Study population — Selection flowchart</p>
-<p>The original study was conducted from 2015 to 2021 at 23 centers in Germany and Canada (1416 patients) to test whether high-dose selenium could prevent postoperative organ dysfunction and death in high-risk patients undergoing cardiac surgery.</p>
-<p>{r} #| out-width: “100%” #| fig-align: center knitr::include_graphics(plot_path(“flow”))</p>
-<p>Research question</p>
-<p>Is artificial protein intake during ICU days 1–4 associated with new acute kidney injury (AKI) after day 4?</p>
-<p>Exposure and outcomes</p>
-<p>PROTEIN EXPOSURE</p>
-<p>Mean artificial protein intake, ICU days 1–4</p>
-<p>Alternative: protein intake on day 4</p>
-<p>Exclusive oral feeding days to consider</p>
-<p>AKI OUTCOMES</p>
-<p>Primary: new AKI after day 4 (AKI_any)</p>
-<p>Secondary: AKI on days 5–6 (AKI_any_early)</p>
-<p>ICU death before AKI requires separate consideration(Competing bias)</p>
-<p>Days 1–4: protein exposure　→　Day 5 onward: AKI observation</p>
-<p>Study population — AKI and ICU mortality</p>
-<p>{r} #| echo: false # Use the already-loaded local dataset; no additional CSV or folders needed. stopifnot( !anyDuplicated(data<span class="math inline">\(PatientID),
-  all(is.na(data\)</span>AKI_any) | data<span class="math inline">\(AKI_any %in% c(0, 1)),
-  all(is.na(data\)</span>died_in_ICU) | data$died_in_ICU %in% c(0, 1)) )</p>
-<p>patient_table &lt;- data.frame( <code>Patient category</code> = c( “Total number of patients”, “Patients who developed AKI”, “Patients without AKI who died in ICU”, “Patients without AKI who survived ICU” ), <code>Number of patients</code> = c( nrow(data), sum(data<span class="math inline">\(AKI_any == 1, na.rm = TRUE),
-    sum(data\)</span>AKI_any == 0 &amp; data<span class="math inline">\(died_in_ICU == 1, na.rm = TRUE),
-    sum(data\)</span>AKI_any == 0 &amp; data$died_in_ICU == 0, na.rm = TRUE) ), check.names = FALSE )</p>
-<p>knitr::kable(patient_table, align = c(“l”, “c”))</p>
-<p>Right Skewed Distribution of Artificial Protein Intake</p>
-<p>{r} #| out-width: “88%” #| fig-align: center knitr::include_graphics(plot_path(“density”))</p>
-<p>Oral Feeding , EUROSCORE II and CPB Duration May Be Associated With Protein Intake and AKI</p>
-<p>{r} #| out-width: “70%” #| fig-align: center knitr::include_graphics(plot_path(“confounders”))</p>
-<p>Potential confounding — DAG</p>
-<p>{r} #| out-width: “68%” #| fig-align: center knitr::include_graphics(plot_path(“dag”))</p>
-<p>ICU death and oral feeding complicate interpretation of the protein–AKI association</p>
+</div>
+<div class="term">
+<p><strong>Artificial Protein Intake vs.&nbsp;Oral Feeding</strong></p>
+<p><strong>Artificial:</strong> Protein delivered through nutritional support rather than normal eating.</p>
+<p><strong>Oral:</strong> Nutrition consumed by mouth.</p>
+<p>The <strong>treating physician determined the feeding approach</strong> based on the patient’s clinical condition; it was not randomized.</p>
+</div>
+</div></div>
+</section>
+<section id="study-population-selection-flowchart" class="slide level2">
+<h2>Study population — Selection flowchart</h2>
+<div class="flow-intro">
+<p>The original study was conducted from <strong>2015 to 2021</strong> at <strong>23 centers in Germany and Canada (1416 patients)</strong> to test whether <strong>high-dose selenium could prevent postoperative organ dysfunction and death in high-risk patients undergoing cardiac surgery</strong>.</p>
+</div>
+
+<img data-src="assets/patient_flow.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
+<section id="research-question" class="slide level2">
+<h2>Research question</h2>
+<div class="question">
+<p>Is <strong>artificial protein intake during ICU days 1–4</strong> associated with <strong>new acute kidney injury (AKI) after day 4</strong>?</p>
+</div>
+<p><strong><em>Exposure and outcomes</em></strong></p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>PROTEIN EXPOSURE</strong></p>
+<ul>
+<li>Mean artificial protein intake, ICU days 1–4</li>
+<li>Alternative: protein intake on day 4</li>
+<li>Exclusive oral feeding days to consider</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<p><strong>AKI OUTCOMES</strong></p>
+<ul>
+<li><strong>Primary:</strong> new AKI after day 4 (<code>AKI_any</code>)</li>
+<li><strong>Secondary:</strong> AKI on days 5–6 (<code>AKI_any_early</code>)</li>
+<li>ICU death before AKI requires separate consideration(<strong>Competing bias</strong>)</li>
+</ul>
+</div></div>
+<div class="timeline">
+<p><strong>Days 1–4: </strong> protein exposure　→　<strong>Day 5 onward: </strong> AKI observation</p>
+</div>
+</section>
+<section id="study-population-aki-and-icu-mortality" class="slide level2">
+<h2>Study population — AKI and ICU mortality</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Patient category</th>
+<th style="text-align: center;">Number of patients</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Total number of patients</td>
+<td style="text-align: center;">293</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Patients who developed AKI</td>
+<td style="text-align: center;">74</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Patients without AKI who died in ICU</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Patients without AKI who survived ICU</td>
+<td style="text-align: center;">204</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="right-skewed-distribution-of-artificial-protein-intake" class="slide level2">
+<h2>Right Skewed Distribution of Artificial Protein Intake</h2>
+
+<img data-src="assets/protein_density.png" class="quarto-figure quarto-figure-center r-stretch" style="width:88.0%"></section>
+<section id="oral-feeding-euroscore-ii-and-cpb-duration-may-be-associated-with-protein-intake-and-aki" class="slide level2 subgroup-slide">
+<h2>Oral Feeding , EUROSCORE II and CPB Duration May Be Associated With Protein Intake and AKI</h2>
+
+<img data-src="assets/confounders_eda.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%"></section>
+<section id="potential-confounding-dag" class="slide level2 dag-slide">
+<h2>Potential confounding — DAG</h2>
+
+<img data-src="assets/dag_artificial_protein.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:68.0%"></section>
+<section id="icu-death-and-oral-feeding-complicate-interpretation-of-the-proteinaki-association" class="slide level2 clinical-context-slide">
+<h2>ICU death and oral feeding complicate interpretation of the protein–AKI association</h2>
 <style>
 .reveal .slides section.clinical-context-slide {
   font-size: 23px !important;
@@ -319,81 +384,81 @@
   color: #444444;
 }
 </style>
-<p>COMPETING EVENT: ICU DEATH</p>
-<p>{r} #| echo: false #| results: asis</p>
-<p>stopifnot( all(is.na(data<span class="math inline">\(AKI_any) | data\)</span>AKI_any %in% c(0, 1)), all(is.na(data<span class="math inline">\(died_in_ICU) | data\)</span>died_in_ICU %in% c(0, 1)) )</p>
-</section>
-
-<section id="only-patients-without-observed-aki" class="title-slide slide level1 center">
-<h1>Only patients without observed AKI</h1>
-<p>no_aki &lt;- data[ !is.na(data<span class="math inline">\(AKI_any) &amp; data\)</span>AKI_any == 0,]</p>
-<p>n_died &lt;- sum(no_aki<span class="math inline">\(died_in_ICU == 1, na.rm = TRUE)
-n_alive &lt;- sum(no_aki\)</span>died_in_ICU == 0, na.rm = TRUE) n_missing &lt;- sum(is.na(no_aki$died_in_ICU))</p>
-</section>
-
-<section id="compare-deaths-directly-with-survivors" class="title-slide slide level1 center">
-<h1>Compare deaths directly with survivors</h1>
-<p>ratio &lt;- if (n_alive &gt; 0) { 100 * n_died / n_alive } else { NA_real_ }</p>
-<p>max_n &lt;- max(n_died, n_alive, 1)</p>
-<p>width_died &lt;- 100 * n_died / max_n width_alive &lt;- 100 * n_alive / max_n</p>
-<p>ratio_label &lt;- if (is.na(ratio)) { “Not computable” } else { sprintf(“%.1f deaths per 100 survivors”, ratio) }</p>
-cat(sprintf(’
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>COMPETING EVENT: ICU DEATH</strong></p>
 <div class="bar-label">
-<p><strong>Died without AKI</strong> — %d patients</p>
+<p><strong>Died without AKI</strong> — 15 patients</p>
 </div>
 <div class="bar-track">
-<div class="bar-fill" style="width:%.3f%%;background:#222222;">
+<div class="bar-fill" style="width:7.353%;background:#222222;">
 
 </div>
 </div>
 <div class="bar-label">
-<p><strong>Survived without AKI</strong> — %d patients</p>
+<p><strong>Survived without AKI</strong> — 204 patients</p>
 </div>
 <div class="bar-track">
-<div class="bar-fill" style="width:%.3f%%;background:#00883A;">
+<div class="bar-fill" style="width:100.000%;background:#00883A;">
 
 </div>
 </div>
 <div class="ratio-value">
-%s
+7.4 deaths per 100 survivors
 </div>
 <div class="ratio-note">
 
 </div>
-<p>’, n_died, width_died, n_alive, width_alive, ratio_label ))</p>
-if (n_missing &gt; 0) { cat(sprintf( ’
-<div class="ratio-note">
-ICU death status missing for %d patients.
-</div>
-<p>’, n_missing )) }</p>
-<p>Death before AKI is a competing event.</p>
-<p>Patients who die can no longer develop AKI afterward.</p>
-<p>Ignoring this may bias the interpretation of AKI occurrence.</p>
-<p>ORAL FEEDING AS CLINICAL INFORMATION</p>
-<p>Days on exclusive oral feeding may reflect illness severity and recovery.</p>
-<p>The treating physician determined the feeding approach based on the patient’s clinical condition.</p>
-<p>Oral feeding is related to the amount of artificial protein intake administered.</p>
-<p>IMPLICATIONS FOR OUR ANALYSIS</p>
-<p>Investigate the impact of ICU deaths through sensitivity analyses.</p>
-<p>Examine oral-feeding information when assessing potential confounding.</p>
-<p>Logistic Regression Adjusted Model and Odds Ratio Interpretation</p>
-<p>{r} #| out-width: “91%” #| fig-align: center knitr::include_graphics(plot_path(“forest”))</p>
-<p>Sensitivity analyses</p>
-<p>{r} #| out-width: “78%” #| fig-align: center knitr::include_graphics(plot_path(“sensitivity”))</p>
-<p>Forest Plot (including best vs worst case)</p>
-<p>{r} #| out-width: “91%” #| fig-align: center knitr::include_graphics(plot_path(“best_worst”))</p>
-<p>Oral Feeding Forest Plot</p>
-<p>{r} #| out-width: “91%” #| fig-align: center knitr::include_graphics(plot_path(“oral”))</p>
-<p>Multinomial Regression</p>
-<p>{r} #| out-width: “91%” #| fig-align: center knitr::include_graphics(plot_path(“multinomial”))</p>
-<p>Interpretation and limitations</p>
-<p>{r} #| out-width: “91%” #| fig-align: center knitr::include_graphics(plot_path(“interpretation”))</p>
-<p>Discussion</p>
-<p>01　Confounding</p>
+<ul>
+<li>Death before AKI is a <strong>competing event</strong>.</li>
+<li>Patients who die can no longer develop AKI afterward.</li>
+<li>Ignoring this may bias the interpretation of AKI occurrence.</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<p><strong>ORAL FEEDING AS CLINICAL INFORMATION</strong></p>
+<ul>
+<li>Days on exclusive oral feeding may reflect <strong>illness severity and recovery</strong>.</li>
+<li>The treating physician determined the feeding approach based on the patient’s clinical condition.</li>
+<li>Oral feeding is related to the amount of <strong>artificial protein intake</strong> administered.</li>
+</ul>
+<p><strong>IMPLICATIONS FOR OUR ANALYSIS</strong></p>
+<ul>
+<li>Investigate the impact of ICU deaths through sensitivity analyses.</li>
+<li>Examine oral-feeding information when assessing potential confounding.</li>
+</ul>
+</div></div>
+</section>
+<section id="logistic-regression-adjusted-model-and-odds-ratio-interpretation" class="slide level2">
+<h2>Logistic Regression Adjusted Model and Odds Ratio Interpretation</h2>
+
+<img data-src="assets/missing_forest.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:91.0%"></section>
+<section id="sensitivity-analyses" class="slide level2">
+<h2>Sensitivity analyses</h2>
+
+<img data-src="assets/missing_sensitivity.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:78.0%"></section>
+<section id="forest-plot-including-best-vs-worst-case" class="slide level2">
+<h2>Forest Plot (including best vs worst case)</h2>
+
+<img data-src="assets/missing_best_worst.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:91.0%"></section>
+<section id="oral-feeding-forest-plot" class="slide level2">
+<h2>Oral Feeding Forest Plot</h2>
+
+<img data-src="assets/missing_oral.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:91.0%"></section>
+<section id="multinomial-regression" class="slide level2">
+<h2>Multinomial Regression</h2>
+
+<img data-src="assets/missing_multinomial.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:91.0%"></section>
+<section id="interpretation-and-limitations" class="slide level2 interpretation-slide">
+<h2>Interpretation and limitations</h2>
+
+<img data-src="assets/missing_interpretation.svg" class="quarto-figure quarto-figure-center r-stretch" style="width:91.0%"></section>
+<section id="discussion" class="slide level2 discussion">
+<h2>Discussion</h2>
+<p><strong>01　Confounding</strong></p>
 <p>Does our DAG adequately reflect severity of illness and clinical treatment decisions?</p>
-<p>02　Competing events</p>
+<p><strong>02　Competing events</strong></p>
 <p>How should death before AKI be handled beyond the worst-case analysis?</p>
-<p>03　Robustness</p>
+<p><strong>03　Robustness</strong></p>
 <p>Which sensitivity analyses are most informative given available variables?</p>
 
 </section>
@@ -612,6 +677,82 @@ ICU death status missing for %d patients.
         ]
       });
     </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
