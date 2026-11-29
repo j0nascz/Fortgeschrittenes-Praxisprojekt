@@ -167,7 +167,7 @@ table: deaths vs aki
 
 ## Interpretation of $\beta$
 
-**Odds bei Proteinaufnahme (X):**
+**Odds for protein intake (X):**
 
 $$
 Odds(AKI=1\mid X)
@@ -176,7 +176,7 @@ Odds(AKI=1\mid X)
 {1-P(AKI=1\mid X)}
 $$
 
-**Odds bei Proteinaufnahme (X+1):**
+**Odds for protein intake (X+1):**
 
 $$
 Odds(AKI=1\mid X+1)
@@ -185,7 +185,7 @@ Odds(AKI=1\mid X+1)
 {1-P(AKI=1\mid X+1)}
 $$
 
-Das Verhältnis dieser beiden Odds ist:
+Ratio of Odds:
 
 $$
 \boxed{
@@ -195,7 +195,7 @@ $$
 }
 $$
 
-Bei (\beta\_1=1{,}3):
+For (\beta\_1=1{,}3):
 
 $$
 \boxed{

@@ -233,21 +233,21 @@
 <img data-src="figures/312_logistic_regression_adjusted.png" class="r-stretch"></section>
 <section id="interpretation-of-beta" class="slide level2">
 <h2>Interpretation of <span class="math inline">\(\beta\)</span></h2>
-<p><strong>Odds bei Proteinaufnahme (X):</strong></p>
+<p><strong>Odds for protein intake (X):</strong></p>
 <p><span class="math display">\[
 Odds(AKI=1\mid X)
 =
 \frac{P(AKI=1\mid X)}
 {1-P(AKI=1\mid X)}
 \]</span></p>
-<p><strong>Odds bei Proteinaufnahme (X+1):</strong></p>
+<p><strong>Odds for protein intake (X+1):</strong></p>
 <p><span class="math display">\[
 Odds(AKI=1\mid X+1)
 =
 \frac{P(AKI=1\mid X+1)}
 {1-P(AKI=1\mid X+1)}
 \]</span></p>
-<p>Das Verhältnis dieser beiden Odds ist:</p>
+<p>Ratio of Odds:</p>
 <p><span class="math display">\[
 \boxed{
 \frac{Odds(AKI=1\mid X+1)}
@@ -255,7 +255,7 @@ Odds(AKI=1\mid X+1)
 =e^{\beta_1}
 }
 \]</span></p>
-<p>Bei (_1=1{,}3):</p>
+<p>For (_1=1{,}3):</p>
 <p><span class="math display">\[
 \boxed{
 \frac{Odds(AKI=1\mid X+1)}
