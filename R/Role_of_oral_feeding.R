@@ -17,18 +17,24 @@
 source("R/helpers.R")
 source("R/data_prep.R")
 
-
 # -----------------------------------------------------------------------------
 # 1) Figure: AKI and death by days on oral feeding
 # -----------------------------------------------------------------------------
 oral_long <- do.call(rbind, lapply(split(dat, dat$days_onexclusive_oral_feeding), function(g) {
   data.frame(
     Days       = g$days_onexclusive_oral_feeding[1],
+    n          = nrow(g),
     Outcome    = c("New AKI", "Death in ICU"),
     Proportion = c(mean(g$AKI_new, na.rm = TRUE), mean(g$died, na.rm = TRUE)))
 }))
 
-p_oral_outcomes <- ggplot(oral_long, aes(x = factor(Days), y = Proportion, fill = Outcome)) +
+# x-axis labels with group size, e.g. "1\n(n = 45)"
+oral_long$Days_label <- factor(
+  paste0(oral_long$Days, "\n(n = ", oral_long$n, ")"),
+  levels = unique(paste0(oral_long$Days, "\n(n = ", oral_long$n, ")"))[order(unique(oral_long$Days))]
+)
+
+p_oral_outcomes <- ggplot(oral_long, aes(x = Days_label, y = Proportion, fill = Outcome)) +
   geom_col(position = position_dodge(0.8), width = 0.7, alpha = 0.85) +
   scale_y_continuous(labels = scales::percent) +
   scale_fill_manual(values = c("New AKI" = col_blue, "Death in ICU" = col_red)) +
