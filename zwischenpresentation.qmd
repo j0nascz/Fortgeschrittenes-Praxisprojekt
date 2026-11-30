@@ -1,139 +1,177 @@
 ---
-title: "Zwischenpresentation"
-format: revealjs
-editor: visual
+title: "Protein Intake and Acute Kidney Injury After Cardiac Surgery"
+subtitle: "Zwischenpräsentation – Fortgeschrittenes Praxisprojekt"
+format:
+  revealjs:
+    slide-number: true
+    width: 1280
+    height: 720
+    css: styles.css
+editor: source
 ---
 
-### 1. Introduction
+# 1. Introduction
 
-## Protein Intake and Acute Kidney Injury After Cardiac Surgery {.smaller}
+## Background and Data Source {.smaller}
 
-**Clinical background**
+- Acute kidney injury (AKI) is an important complication after major cardiac surgery.
+- Protein is an essential part of nutritional therapy for critically ill patients.
+- The optimal protein intake during the acute phase remains controversial.
 
-- Acute kidney injury (AKI) is an important complication following major cardiac surgery.
-- Protein administration is essential in nutritional therapy for critically ill patients.
-- Optimal protein intake during the acute phase remains controversial.
+|                | Original study: SUSTAIN CSX                                | Our project: post hoc analysis                          |
+|----------------|------------------------------------------------------------|---------------------------------------------------------|
+| **Design**     | Multicenter, randomized, double-blind, placebo-controlled(2015-2021)  | Observational secondary analysis of the trial data      |
+| **Focus**      | High-dose selenium in cardiac surgery patients             | Protein intake and subsequent AKI                       |                   |
+| **Population** | Cardiac surgery patients                                   | ICU stay > 4 days, no kidney failure before surgery     |
+| **Patients**   | **1,416 randomized**                                       | **293 analysed**                                        |
 
-**Potential effects of protein intake**
-
-::::: columns
-::: {.column width="50%"}
-**Potential harm**
-
-Higher protein intake may worsen outcomes in patients with impaired kidney function.
-:::
-
-::: {.column width="50%"}
-**Potential benefit**
-
-Amino acid administration may have kidney-protective effects in certain patients.
-:::
-:::::
-
-<small>Source: Acute Kidney Injury Project Proposal (2026)</small>
-
-## Data Source: The SUSTAIN CSX Trial {.smaller}
-
-**Original study**
-
-- Multicenter, randomized, double-blind, placebo-controlled trial
-- Investigated high-dose selenium supplementation in cardiac surgery patients
-- Conducted from 2015 to 2021 at 23 centers in Germany and Canada
-- **1,416 patients randomized**
-
-**Our project: Post hoc analysis**
-
-- Subgroup with ICU stay ≥ 4 days
-- No kidney failure before surgery
-- Focus on protein intake and subsequent AKI
-
-<small>Sources: Stoppe et al. (2023); AKI Project Proposal (2026)</small>
 
 ## Research Question {.smaller}
 
-**Is supplemental protein intake during the first four ICU days associated with the subsequent development of acute kidney injury (AKI)?**
+**Is supplemental protein intake during the first four ICU days associated with the subsequent development of AKI?**
 
-**Exposure**
+- **Exposure:** supplemental average protein intake during ICU days 1–4 and intake on day 4
+- **Primary outcome:** new AKI after day 4, until ICU discharge or in-ICU death
+- **Secondary outcome:** new AKI on ICU days 5 or 6
 
-- Supplemental protein intake during ICU days 1–4
+![](figures/study_timeline.png){.r-stretch fig-align="center"}
 
-**Primary outcome**
 
-- New AKI after day 4 until ICU discharge or in-ICU death
+# 2. Exploratory Analysis
 
-**Secondary outcome**
+## Distribution of Protein Intake {.smaller}
 
-- New AKI on ICU days 5 or 6
+![](figures/protein_density.png){.r-stretch fig-align="center"}
+
+[More than half of the patients (56%) received no artificial protein at all.]{.takeaway}
+
+::: notes
+165 of 293 patients had zero artificial protein on days 1-4.
+The rest is spread thinly up to about 1.3 g/kg/day, so the distribution is
+very right-skewed. Protein is modelled per 0.1 g/kg/day.
+:::
+
+
+## Study Population: AKI and ICU Mortality {.smaller}
+
+![](figures/patient_table.png){fig-align="center" width="90%"}
 
 ## Potential Confounders {.smaller}
 
-Protein intake was not randomized. Several factors may influence both protein administration and AKI risk.
+Protein intake was not randomized. Several factors may influence both protein administration and AKI risk:
 
-- **EuroSCORE II:** Preoperative operative risk
-- **BMI:** Body size and nutritional requirements
-- **Cardiopulmonary Bypass Duration (CPB Duration):** Surgical complexity and physiological stress
-- **SBP:** Blood pressure and circulatory stability
-- **Exclusive oral feeding:** Potential proxy for recovery and illness severity
-- **Illness severity:** Underlying patient condition (not directly measured)
+- **EuroSCORE II:** preoperative operative risk
+- **BMI:** body size and nutritional requirements
+- **Cardiopulmonary bypass (CPB) duration:** surgical complexity and physiological stress
+- **SBP:** blood pressure and circulatory stability
+- **Exclusive oral feeding:** proxy for recovery and illness severity
+- **Illness severity:** underlying condition (not directly measured)
 
-**Goal:** Identify possible confounding pathways and guide statistical adjustment.
+**Goal:** identify confounding pathways and guide statistical adjustment.
 
-## DAG
+## Confounders: Association with Protein and AKI {.smaller}
 
-![](figures/dag.png){width=95%}
+![](figures/confounders_eda.png){.r-stretch fig-align="center"}
 
-## 2. EXPLORATORY
+::: notes
+Spearman correlations of each confounder with artificial protein intake and with AKI.
+A confounder must be linked to both. Oral feeding is strongly linked to both,
+EuroSCORE II and CPB duration moderately, BMI and SBP hardly.
+Correlations alone do not prove confounding.
+:::
 
-### missing values
+## Causal Assumptions (DAG) {.smaller}
 
-## 2. EXPLORATORY
+![](figures/dag_clean.png){.r-stretch fig-align="center"}
 
-### plot:density distribution of protein intake
 
-table: deaths vs aki
+## Oral Feeding as a Marker of Illness Severity {.smaller}
 
-## 3. METHODS
+![](figures/aki_death_by_oral_feeding.png){.r-stretch fig-align="center"}
 
-### models
+# 3. Methods & Results
 
-## Logistic Regression Unadjusted {.smaller}
+## Logistic Regression: Unadjusted {.smaller}
 
-![](figures/311_logistic_regression_unadjusted.png){width=90%}
+![](figures/311_logistic_regression_unadjusted.png){.r-stretch fig-align="center"}
 
-## Logistic Regression Adjusted {.smaller}
 
-![](figures/312_logistic_regression_adjusted.png){width=90%}
+## Odds Ratio Interpretation
 
-## 3. METHODS
+**Odds for protein intake (X):**
 
-### models
+$$
+Odds(AKI=1\mid X)
+=
+\frac{P(AKI=1\mid X)}
+{1-P(AKI=1\mid X)}
+$$
 
-forrest plot: crude primary: average primary: day 4 secondary: average secondary: day 4 adjusted primary: average primary: day 4 secondary: average secondary: day 4
+**Odds for protein intake (X+1):**
 
-## 3. METHODS
+$$
+Odds(AKI=1\mid X+1)
+=
+\frac{P(AKI=1\mid X+1)}
+{1-P(AKI=1\mid X+1)}
+$$
 
-### sensitivity analysis
+Ratio of Odds:
 
-forrest plot for one outcome, with sensitivity analysis
+$$
+\boxed{
+\frac{Odds(AKI=1\mid X+1)}
+{Odds(AKI=1\mid X)}
+=e^{\beta_1}
+}
+$$
 
-## 4. Discussion:
+## Logistic Regression: Crude vs Adjusted {.smaller}
 
-### Role of oral feeding
+![](figures/logistic_crude_vs_adjusted.png){.r-stretch fig-align="center"}
 
-The days on exclusive oral feeding (days 1–4) are a marker of clinical condition: patients who are able to eat normally early on are more stable, do not require artificial nutrition and therefore receive hardly any artificial protein. This section shows (1) that oral feeding is associated with the patient's state of health, and (2) how strongly it affects the results for protein intake
+## Sensitivity Analysis: Competing Risk of Death {.smaller}
 
-## 4. discussion:
+![](figures/logistic_best_vs_worst.png){.r-stretch fig-align="center"}
 
-### role of oral feeding
+## Why the Association Disappears: Oral Feeding {.smaller}
+![](figures/oral_feeding_comparison.png){.r-stretch fig-align="center"}
 
-results regarding our research question (primary + second outcome)
+## Outcome Groups {.smaller}
 
-## 4. discussion:
+![](figures/outcome_groups.png){.r-stretch fig-align="center"}
 
-### PROBLEMS WE FACED / DISCUSSION
 
-competing risks death (sensitivity analysis)
+## Multinomial Regression (Primary Analysis) {.smaller}
 
-is the oral protein intake relevant
+![](figures/multinomial_protein_or.png){.r-stretch fig-align="center"}
 
-clinical condition is not measurable so we use confounders to explain it
+# 4. Discussion
+
+## Results for Our Research Question {.smaller}
+
+::::: columns
+::: {.column width="50%"}
+**Primary outcome: AKI after day 4**
+
+- Crude: higher protein → more AKI
+- Adjusted: no association (all ORs ≈ 1, all CIs include 1)
+- Same in multinomial and binary logistic models
+:::
+
+::: {.column width="50%"}
+**Secondary outcome: AKI on days 5–6**
+
+- No association, crude or adjusted
+- Same result for average protein and protein on day 4
+:::
+:::::
+
+**Conclusion:** the crude association is explained by confounding by indication (marked by oral feeding days), not by protein itself.
+
+## Problems We Faced {.smaller}
+
+- **Competing risk of death:** patients who died could no longer develop AKI → multinomial model and best/worst-case sensitivity analysis
+- **No event dates:** Cox or Fine-Gray models were not possible
+- **Oral protein intake:** not recorded; considered negligible
+- **Clinical condition is not measurable:** we use confounders (especially oral feeding days) as proxies

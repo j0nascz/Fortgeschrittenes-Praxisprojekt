@@ -1,5 +1,5 @@
 # =============================================================================
-# 03_oral_feeding.R
+# Role_of_oral_feeding.R
 # Role of oral feeding
 #
 # The days on exclusive oral feeding (days 1-4) are a marker of clinical
@@ -10,7 +10,8 @@
 # results for protein intake.
 #
 # Run from the project root (open Fortgeschrittenes-Praxisprojekt.Rproj first).
-# Figures are saved to figures/, tables to output/.
+# Figures are saved to figures/ (no plot titles: the slide title says it),
+# tables to output/.
 # Packages, helpers and data come from R/helpers.R and R/data_prep.R.
 # =============================================================================
 
@@ -57,17 +58,24 @@ oral_long <- do.call(rbind, lapply(split(dat, dat$days_onexclusive_oral_feeding)
                Proportion = mean(g$died, na.rm = TRUE), lower = dth[1], upper = dth[2]))
 }))
 
+oral_long$Outcome <- factor(oral_long$Outcome, levels = c("Death in ICU", "New AKI"))
+
+# Group sizes for the x-axis labels
+n_by_day <- table(dat$days_onexclusive_oral_feeding)
+x_labs   <- paste0(names(n_by_day), "\n(n = ", as.integer(n_by_day), ")")
+
 p_oral_outcomes <- ggplot(oral_long, aes(x = factor(Days), y = Proportion, fill = Outcome)) +
   geom_col(position = position_dodge(0.8), width = 0.7, alpha = 0.85) +
   geom_errorbar(aes(ymin = lower, ymax = upper), position = position_dodge(0.8), width = 0.2) +
-  scale_y_continuous(labels = scales::percent) +
+  scale_x_discrete(labels = x_labs) +
+  scale_y_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.05))) +
   scale_fill_manual(values = c("New AKI" = col_blue, "Death in ICU" = col_red)) +
-  labs(x = "Days on exclusive oral feeding (days 1–4)", y = "Proportion (95% CI)", fill = NULL,
-       title = "AKI and death by days on oral feeding") +
-  theme(legend.position = "bottom")
+  labs(x = "Days on exclusive oral feeding (days 1–4)", y = "Proportion (95% CI)", fill = NULL) +
+  theme(legend.position = "bottom",
+        panel.grid.major.x = element_blank())
 
 print(p_oral_outcomes)
-save_slide(p_oral_outcomes, "aki_death_by_oral_feeding")
+save_slide(p_oral_outcomes, "aki_death_by_oral_feeding", width = 11, height = 5.5)
 
 
 # -----------------------------------------------------------------------------
@@ -152,12 +160,11 @@ p_comparison <- ggplot(comparison, aes(x = OR, y = Analysis, colour = Strategy))
   scale_x_log10() +
   scale_colour_manual(values = c(col_red, col_blue, col_green)) +
   guides(colour = guide_legend(nrow = 3)) +
-  labs(x = "Odds ratio of protein intake per 1 g/kg (95% CI, log scale)", y = NULL, colour = NULL,
-       title = "Effect of oral feeding on the protein–AKI association") +
+  labs(x = "Odds ratio of protein intake per 1 g/kg (95% CI, log scale)", y = NULL, colour = NULL) +
   theme(legend.position = "bottom")
 
 print(p_comparison)
-save_slide(p_comparison, "oral_feeding_comparison", width = 11, height = 7)
+save_slide(p_comparison, "oral_feeding_comparison", width = 11, height = 6)
 
 
 message("Done. Figures saved in: ", normalizePath("figures"),
