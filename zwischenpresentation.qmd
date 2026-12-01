@@ -12,6 +12,11 @@ editor: source
 
 # 1. Introduction
 
+::: {.section-agenda}
+- Background and Data Source
+- Research Question
+:::
+
 ## Background and Data Source {.smaller}
 
 - Acute kidney injury (AKI) is an important complication after major cardiac surgery.
@@ -22,7 +27,7 @@ editor: source
 |----------------|------------------------------------------------------------|---------------------------------------------------------|
 | **Design**     | Multicenter, randomized, double-blind, placebo-controlled(2015-2021)  | Observational secondary analysis of the trial data      |
 | **Focus**      | High-dose selenium in cardiac surgery patients             | Protein intake and subsequent AKI                       |                   |
-| **Population** | Cardiac surgery patients                                   | ICU stay > 4 days, no kidney failure before surgery     |
+| **Population** | Cardiac surgery patients                                   | ICU stay >= 4 days, no kidney failure before surgery     |
 | **Patients**   | **1,416 randomized**                                       | **293 analysed**                                        |
 
 
@@ -60,7 +65,7 @@ very right-skewed. Protein is modelled per 0.1 g/kg/day.
 
 Protein intake was not randomized. Several factors may influence both protein administration and AKI risk:
 
-- **EuroSCORE II:** preoperative operative risk
+- **EuroSCORE II:** preoperative surgical risk
 - **BMI:** body size and nutritional requirements
 - **Cardiopulmonary bypass (CPB) duration:** surgical complexity and physiological stress
 - **SBP:** blood pressure and circulatory stability
