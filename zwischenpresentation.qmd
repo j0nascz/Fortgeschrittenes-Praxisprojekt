@@ -12,6 +12,11 @@ editor: source
 
 # 1. Introduction
 
+::: {.section-agenda}
+- Background and Data Source
+- Research Question
+:::
+
 ## Background and Data Source {.smaller}
 
 - Acute kidney injury (AKI) is an important complication after major cardiac surgery.
@@ -22,7 +27,7 @@ editor: source
 |----------------|------------------------------------------------------------|---------------------------------------------------------|
 | **Design**     | Multicenter, randomized, double-blind, placebo-controlled(2015-2021)  | Observational secondary analysis of the trial data      |
 | **Focus**      | High-dose selenium in cardiac surgery patients             | Protein intake and subsequent AKI                       |                   |
-| **Population** | Cardiac surgery patients                                   | ICU stay > 4 days, no kidney failure before surgery     |
+| **Population** | Cardiac surgery patients                                   | ICU stay >= 4 days, no kidney failure before surgery     |
 | **Patients**   | **1,416 randomized**                                       | **293 analysed**                                        |
 
 
@@ -34,10 +39,20 @@ editor: source
 - **Primary outcome:** new AKI after day 4, until ICU discharge or in-ICU death
 - **Secondary outcome:** new AKI on ICU days 5 or 6
 
-![](figures/study_timeline.png){.r-stretch fig-align="center"}
+![](figures/study_timeline_new.png){.r-stretch fig-align="center"}
 
 
 # 2. Exploratory Analysis
+
+::: {.section-agenda}
+- Distribution of protein intake
+- Study population: AKI and ICU mortality
+- Potential confounders and causal assumptions
+    - Potential confounders
+    - Association of confounders with protein intake and AKI
+    - Causal assumptions (DAG)
+- Oral feeding as a marker of illness severity
+:::
 
 ## Distribution of Protein Intake {.smaller}
 
@@ -60,7 +75,7 @@ very right-skewed. Protein is modelled per 0.1 g/kg/day.
 
 Protein intake was not randomized. Several factors may influence both protein administration and AKI risk:
 
-- **EuroSCORE II:** preoperative operative risk
+- **EuroSCORE II:** preoperative surgical risk
 - **BMI:** body size and nutritional requirements
 - **Cardiopulmonary bypass (CPB) duration:** surgical complexity and physiological stress
 - **SBP:** blood pressure and circulatory stability
