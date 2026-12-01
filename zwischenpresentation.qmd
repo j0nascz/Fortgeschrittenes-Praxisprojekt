@@ -73,12 +73,6 @@ Protein intake was not randomized. Several factors may influence both protein ad
 
 ![](figures/confounders_eda.png){.r-stretch fig-align="center"}
 
-::: notes
-Spearman correlations of each confounder with artificial protein intake and with AKI.
-A confounder must be linked to both. Oral feeding is strongly linked to both,
-EuroSCORE II and CPB duration moderately, BMI and SBP hardly.
-Correlations alone do not prove confounding.
-:::
 
 ## Causal Assumptions (DAG) {.smaller}
 
@@ -91,40 +85,49 @@ Correlations alone do not prove confounding.
 
 # 3. Methods & Results
 
+::: {.section-agenda}
+- Logistic regression: crude vs. adjusted
+- Sensitivity analysis: competing risk of death
+- The role of oral feeding
+- Multinomial regression
+:::
+
 ## Logistic Regression: Unadjusted {.smaller}
 
 ![](figures/311_logistic_regression_unadjusted.png){.r-stretch fig-align="center"}
 
 
-## Odds Ratio Interpretation
+## Odds Ratio Interpretation {.smaller}
 
-**Odds for protein intake (X):**
-
-$$
-Odds(AKI=1\mid X)
-=
-\frac{P(AKI=1\mid X)}
-{1-P(AKI=1\mid X)}
-$$
-
-**Odds for protein intake (X+1):**
+**Logistic model** (Z = confounders):
 
 $$
-Odds(AKI=1\mid X+1)
-=
-\frac{P(AKI=1\mid X+1)}
-{1-P(AKI=1\mid X+1)}
+\log\left(\frac{P(\text{AKI}=1 \mid X)}{1-P(\text{AKI}=1 \mid X)}\right)
+= \beta_0 + \beta_1 X + \boldsymbol{\gamma}^\top \mathbf{Z}
 $$
 
-Ratio of Odds:
+::::: columns
+::: {.column width="50%"}
+**Odds at protein intake $X$**
 
 $$
-\boxed{
-\frac{Odds(AKI=1\mid X+1)}
-{Odds(AKI=1\mid X)}
-=e^{\beta_1}
-}
+\text{Odds}(X) = \frac{P(\text{AKI}=1 \mid X)}{1-P(\text{AKI}=1 \mid X)}
 $$
+:::
+
+::: {.column width="50%"}
+**Odds at protein intake $X+1$**
+
+$$
+\text{Odds}(X+1) = \frac{P(\text{AKI}=1 \mid X+1)}{1-P(\text{AKI}=1 \mid X+1)}
+$$
+:::
+:::::
+
+$$
+\boxed{\text{OR} = \frac{\text{Odds}(X+1)}{\text{Odds}(X)} = e^{\beta_1}}
+$$
+
 
 ## Logistic Regression: Crude vs Adjusted {.smaller}
 
@@ -142,7 +145,7 @@ $$
 ![](figures/outcome_groups.png){.r-stretch fig-align="center"}
 
 
-## Multinomial Regression (Primary Analysis) {.smaller}
+## Multinomial Regression {.smaller}
 
 ![](figures/multinomial_protein_or.png){.r-stretch fig-align="center"}
 
@@ -155,23 +158,35 @@ $$
 **Primary outcome: AKI after day 4**
 
 - Crude: higher protein → more AKI
-- Adjusted: no association (all ORs ≈ 1, all CIs include 1)
-- Same in multinomial and binary logistic models
+- Adjusted: no association (ORs ≈ 1, all 95% CIs include 1)
+- Consistent across multinomial and binary logistic models
+  and the best/worst-case sensitivity analysis
 :::
 
 ::: {.column width="50%"}
 **Secondary outcome: AKI on days 5–6**
 
 - No association, crude or adjusted
-- Same result for average protein and protein on day 4
+- Same for average protein (days 1–4) and protein on day 4
 :::
 :::::
 
-**Conclusion:** the crude association is explained by confounding by indication (marked by oral feeding days), not by protein itself.
+**Interpretation:** the crude association is largely explained by
+confounding by indication: sicker patients (fewer oral feeding days)
+received more artificial protein *and* developed AKI more often.
+After adjustment, we found no evidence of an independent association
+between protein intake and AKI.
 
-## Problems We Faced {.smaller}
+## Limitations {.smaller}
 
-- **Competing risk of death:** patients who died could no longer develop AKI → multinomial model and best/worst-case sensitivity analysis
+- **Competing risk of death:** patients who died could no longer develop AKI
+  → multinomial model and best/worst-case sensitivity analysis
 - **No event dates:** Cox or Fine-Gray models were not possible
-- **Oral protein intake:** not recorded; considered negligible
-- **Clinical condition is not measurable:** we use confounders (especially oral feeding days) as proxies
+- **Residual confounding:** illness severity not directly measured;
+  oral feeding days are only a proxy
+- **Exposure misclassification:** oral protein not recorded
+  → total protein underestimated, especially in orally fed patients
+- **Low, skewed exposure:** 56% received no artificial protein, max ≈ 1.3 g/kg/day
+  → no conclusions about high-dose protein
+- **Selection and power:** 293 of 1,416 patients (ICU stay > 4 days),
+  post hoc analysis of a trial not designed for this question
