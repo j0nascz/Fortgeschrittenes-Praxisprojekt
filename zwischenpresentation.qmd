@@ -39,10 +39,20 @@ editor: source
 - **Primary outcome:** new AKI after day 4, until ICU discharge or in-ICU death
 - **Secondary outcome:** new AKI on ICU days 5 or 6
 
-![](figures/study_timeline.png){.r-stretch fig-align="center"}
+![](figures/study_timeline_new.png){.r-stretch fig-align="center"}
 
 
 # 2. Exploratory Analysis
+
+::: {.section-agenda}
+- Distribution of protein intake
+- Study population: AKI and ICU mortality
+- Potential confounders and causal assumptions
+    - Potential confounders
+    - Association of confounders with protein intake and AKI
+    - Causal assumptions (DAG)
+- Oral feeding as a marker of illness severity
+:::
 
 ## Distribution of Protein Intake {.smaller}
 
