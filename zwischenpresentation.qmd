@@ -37,6 +37,7 @@ editor: source
 - **Exposure:** supplemental average protein intake during ICU days 1–4 and intake on day 4
 - **Primary outcome:** new AKI after day 4, until ICU discharge or in-ICU death
 - **Secondary outcome:** new AKI on ICU days 5 or 6
+- **Competing risk:** An event (Death) that prevents the outcome of interest from occurring.
 
 ![](figures/study_timeline_new.png){.r-stretch fig-align="center"}
 
