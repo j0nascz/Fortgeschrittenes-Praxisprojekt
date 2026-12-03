@@ -185,78 +185,124 @@ cat(
   png_path, "\n",
   svg_path, "\n"
 )
-#==================================================================================#
-# Use your already-loaded dataset
-stopifnot(
-  is.data.frame(data),
-  "Protein_intake__d1_4" %in% names(data)
+# ==========================================
+# 1. PREPARE BOTH EXPOSURES
+# ==========================================
+
+plot_data <- bind_rows(
+  data.frame(
+    Exposure = "Mean protein intake (days 1–4)",
+    protein = as.numeric(data$Protein_intake__d1_4)
+  ),
+  data.frame(
+    Exposure = "Protein intake (day 4)",
+    protein = as.numeric(data$Protein_intake_per_kg_on_day4)
+  )
+) %>%
+  filter(is.finite(protein)) %>%
+  group_by(Exposure) %>%
+  mutate(
+    protein_scaled = if (sd(protein, na.rm = TRUE) > 0) {
+      as.numeric(scale(protein))
+    } else {
+      NA_real_
+    }
+  ) %>%
+  ungroup() %>%
+  filter(is.finite(protein_scaled))
+
+plot_data$Exposure <- factor(
+  plot_data$Exposure,
+  levels = c(
+    "Mean protein intake (days 1–4)",
+    "Protein intake (day 4)"
+  )
 )
 
-# Prepare protein intake values
-protein <- data$Protein_intake__d1_4
-protein <- protein[is.finite(protein)]
+# ==========================================
+# 2. DESCRIPTIVE STATISTICS
+# ==========================================
 
-if (length(protein) == 0 || any(protein < 0)) {
-  stop("Protein intake contains no valid values or negative values.")
-}
+stats <- plot_data %>%
+  group_by(Exposure) %>%
+  summarise(
+    n = n(),
+    n_zero = sum(protein == 0, na.rm = TRUE),
+    pct_zero = 100 * n_zero / n,
+    .groups = "drop"
+  )
 
-plot_data <- data.frame(protein = protein)
+label_text <- paste0(
+  "Days 1–4: N = ", stats$n[stats$Exposure == "Mean protein intake (days 1–4)"],
+  ", Zero = ", stats$n_zero[stats$Exposure == "Mean protein intake (days 1–4)"],
+  " (", round(stats$pct_zero[stats$Exposure == "Mean protein intake (days 1–4)"], 1), "%)\n",
+  "Day 4: N = ", stats$n[stats$Exposure == "Protein intake (day 4)"],
+  ", Zero = ", stats$n_zero[stats$Exposure == "Protein intake (day 4)"],
+  " (", round(stats$pct_zero[stats$Exposure == "Protein intake (day 4)"], 1), "%)"
+)
 
-# Calculate descriptive statistics
-n <- length(protein)
-n_zero <- sum(protein == 0)
-pct_zero <- 100 * n_zero / n
+# ==========================================
+# 3. SAME-PLOT DODGED HISTOGRAM
+# ==========================================
 
-# Create plot
-p <- ggplot(plot_data, aes(x = protein)) +
+p <- ggplot(
+  plot_data,
+  aes(
+    x = protein_scaled,
+    fill = Exposure
+  )
+) +
   geom_histogram(
-    aes(y = after_stat(density)),
     bins = 25,
-    fill = "#B8DDE5",
+    position = "dodge",
     color = "white",
-    alpha = 0.75
+    linewidth = 0.3,
+    alpha = 0.9
   ) +
-  {
-    if (length(unique(protein)) > 1) {
-      geom_density(
-        color = "#007E87",
-        linewidth = 1.2,
-        adjust = 1.2
-      )
-    }
-  } +
   annotate(
     "label",
     x = Inf,
     y = Inf,
-    label = sprintf(
-      "N = %d\nZero intake: %d (%.1f%%)",
-      n, n_zero, pct_zero
-    ),
-    hjust = 1.05,
-    vjust = 1.2,
-    size = 4.5,
-    fill = "white"
+    label = label_text,
+    hjust = 1.03,
+    vjust = 1.15,
+    size = 4,
+    fill = "white",
+    label.size = 0.2
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Mean protein intake (days 1–4)" = "#0072B2",
+      "Protein intake (day 4)" = "#D55E00"
+    )
+  ) +
+  guides(
+    fill = guide_legend(
+      title = NULL,
+      override.aes = list(shape = 16, color = NA)
+    )
   ) +
   labs(
-    x = "Average artificial protein intake (verify units)",
-    y = "Density"
+    x = "Standardized protein intake (z-score)",
+    y = "Count",
+    caption = "Each exposure is standardized separately; bars compare distribution shapes."
   ) +
-  theme_minimal(base_size = 15) +
+  theme_minimal(base_size = 16) +
   theme(
-    plot.title = element_text(
-      face = "bold",
-      size = 19,
-      color = "#10274B"
-    ),
-    plot.subtitle = element_text(color = "#5F7799"),
+    legend.position = "top",
+    legend.text = element_text(size = 12),
+    legend.key.width = grid::unit(0.8, "cm"),
+    axis.title = element_text(size = 14),
+    plot.caption = element_text(size = 10, hjust = 0),
     panel.grid.minor = element_blank()
   )
 
-# Show plot in RStudio
+# ==========================================
+# 4. DISPLAY AND SAVE
+# ==========================================
+
 print(p)
 
-# Save figure to your project's figures folder
 ggsave(
   filename = file.path(output_dir, "protein_density.png"),
   plot = p,
@@ -265,24 +311,6 @@ ggsave(
   dpi = 300,
   bg = "white"
 )
-
-cat("Figure saved to:",
-    normalizePath(file.path(output_dir, "protein_density.png")), "\n")
-
-# ==========================================
-# 1. SELECT VARIABLES
-# ==========================================
-
-covariates <- c(
-  EuroScore2 = "EuroSCORE II",
-  BMI = "BMI",
-  Duration_of_cardiopulmonary_bypass_minutes = "CPB duration",
-  SBP = "Minimum intraoperative SBP",
-  days_onexclusive_oral_feeding = "Days on exclusive oral feeding"
-)
-
-exposure <- "Protein_intake__d1_4"
-outcome <- "AKI_any"
 
 stopifnot(
   is.data.frame(data),
