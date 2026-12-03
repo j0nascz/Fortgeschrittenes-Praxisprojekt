@@ -12,7 +12,7 @@ editor: source
 
 # 1. Introduction
 
-::: {.section-agenda}
+::: {style="color: #808080;"}
 - Background and Data Source
 - Research Question
 :::
@@ -23,13 +23,12 @@ editor: source
 - Protein is an essential part of nutritional therapy for critically ill patients.
 - The optimal protein intake during the acute phase remains controversial.
 
-|                | Original study: SUSTAIN CSX                                | Our project: post hoc analysis                          |
-|----------------|------------------------------------------------------------|---------------------------------------------------------|
-| **Design**     | Multicenter, randomized, double-blind, placebo-controlled(2015-2021)  | Observational secondary analysis of the trial data      |
-| **Focus**      | High-dose selenium in cardiac surgery patients             | Protein intake and subsequent AKI                       |                   |
-| **Population** | Cardiac surgery patients                                   | ICU stay >= 4 days, no kidney failure before surgery     |
-| **Patients**   | **1,416 randomized**                                       | **293 analysed**                                        |
-
+|   | Original study: SUSTAIN CSX | Our project: post hoc analysis |
+|----------------|-----------------------------|----------------------------|
+| **Design** | Multicenter, randomized, double-blind, placebo-controlled(2015-2021) | Observational secondary analysis of the trial data |
+| **Focus** | High-dose selenium in cardiac surgery patients | Protein intake and subsequent AKI |
+| **Population** | Cardiac surgery patients | ICU stay \>= 4 days, no kidney failure before surgery |
+| **Patients** | **1,416 randomized** | **293 analysed** |
 
 ## Research Question {.smaller}
 
@@ -41,31 +40,27 @@ editor: source
 
 ![](figures/study_timeline_new.png){.r-stretch fig-align="center"}
 
-
 # 2. Exploratory Analysis
 
-::: {.section-agenda}
+::: {style="color: #808080;"}
 - Distribution of protein intake
 - Study population: AKI and ICU mortality
 - Potential confounders and causal assumptions
-    - Potential confounders
-    - Association of confounders with protein intake and AKI
-    - Causal assumptions (DAG)
+  - Potential confounders
+  - Association of confounders with protein intake and AKI
+  - Causal assumptions (DAG)
 - Oral feeding as a marker of illness severity
 :::
 
-## Distribution of Protein Intake {.smaller}
+## Right Skewed Protein Intake {.smaller}
 
 ![](figures/protein_density.png){.r-stretch fig-align="center"}
 
 [More than half of the patients (56%) received no artificial protein at all.]{.takeaway}
 
 ::: notes
-165 of 293 patients had zero artificial protein on days 1-4.
-The rest is spread thinly up to about 1.3 g/kg/day, so the distribution is
-very right-skewed. Protein is modelled per 0.1 g/kg/day.
+165 of 293 patients had zero artificial protein on days 1-4. The rest is spread thinly up to about 1.3 g/kg/day, so the distribution is very right-skewed. Protein is modelled per 0.1 g/kg/day.
 :::
-
 
 ## Study Population: AKI and ICU Mortality {.smaller}
 
@@ -88,11 +83,9 @@ Protein intake was not randomized. Several factors may influence both protein ad
 
 ![](figures/confounders_eda.png){.r-stretch fig-align="center"}
 
-
 ## Causal Assumptions (DAG) {.smaller}
 
 ![](figures/dag_clean.png){.r-stretch fig-align="center"}
-
 
 ## Oral Feeding as a Marker of Illness Severity {.smaller}
 
@@ -100,7 +93,7 @@ Protein intake was not randomized. Several factors may influence both protein ad
 
 # 3. Methods & Results
 
-::: {.section-agenda}
+::: {style="color: #808080;"}
 - Logistic regression: crude vs. adjusted
 - Sensitivity analysis: competing risk of death
 - The role of oral feeding
@@ -110,7 +103,6 @@ Protein intake was not randomized. Several factors may influence both protein ad
 ## Logistic Regression: Unadjusted {.smaller}
 
 ![](figures/311_logistic_regression_unadjusted.png){.r-stretch fig-align="center"}
-
 
 ## Odds Ratio Interpretation {.smaller}
 
@@ -123,7 +115,7 @@ $$
 
 ::::: columns
 ::: {.column width="50%"}
-**Odds at protein intake $X$**
+**Odds at protein intake** $X$
 
 $$
 \text{Odds}(X) = \frac{P(\text{AKI}=1 \mid X)}{1-P(\text{AKI}=1 \mid X)}
@@ -131,7 +123,7 @@ $$
 :::
 
 ::: {.column width="50%"}
-**Odds at protein intake $X+1$**
+**Odds at protein intake** $X+1$
 
 $$
 \text{Odds}(X+1) = \frac{P(\text{AKI}=1 \mid X+1)}{1-P(\text{AKI}=1 \mid X+1)}
@@ -143,7 +135,6 @@ $$
 \boxed{\text{OR} = \frac{\text{Odds}(X+1)}{\text{Odds}(X)} = e^{\beta_1}}
 $$
 
-
 ## Logistic Regression: Crude vs Adjusted {.smaller}
 
 ![](figures/logistic_crude_vs_adjusted.png){.r-stretch fig-align="center"}
@@ -153,12 +144,12 @@ $$
 ![](figures/logistic_best_vs_worst.png){.r-stretch fig-align="center"}
 
 ## Why the Association Disappears: Oral Feeding {.smaller}
+
 ![](figures/oral_feeding_comparison.png){.r-stretch fig-align="center"}
 
 ## Outcome Groups {.smaller}
 
 ![](figures/outcome_groups.png){.r-stretch fig-align="center"}
-
 
 ## Multinomial Regression {.smaller}
 
@@ -174,8 +165,7 @@ $$
 
 - Crude: higher protein → more AKI
 - Adjusted: no association (ORs ≈ 1, all 95% CIs include 1)
-- Consistent across multinomial and binary logistic models
-  and the best/worst-case sensitivity analysis
+- Consistent across multinomial and binary logistic models and the best/worst-case sensitivity analysis
 :::
 
 ::: {.column width="50%"}
@@ -186,22 +176,13 @@ $$
 :::
 :::::
 
-**Interpretation:** the crude association is largely explained by
-confounding by indication: sicker patients (fewer oral feeding days)
-received more artificial protein *and* developed AKI more often.
-After adjustment, we found no evidence of an independent association
-between protein intake and AKI.
+**Interpretation:** the crude association is largely explained by confounding by indication: sicker patients (fewer oral feeding days) received more artificial protein *and* developed AKI more often. After adjustment, we found no evidence of an independent association between protein intake and AKI.
 
 ## Limitations {.smaller}
 
-- **Competing risk of death:** patients who died could no longer develop AKI
-  → multinomial model and best/worst-case sensitivity analysis
+- **Competing risk of death:** patients who died could no longer develop AKI → multinomial model and best/worst-case sensitivity analysis
 - **No event dates:** Cox or Fine-Gray models were not possible
-- **Residual confounding:** illness severity not directly measured;
-  oral feeding days are only a proxy
-- **Exposure misclassification:** oral protein not recorded
-  → total protein underestimated, especially in orally fed patients
-- **Low, skewed exposure:** 56% received no artificial protein, max ≈ 1.3 g/kg/day
-  → no conclusions about high-dose protein
-- **Selection and power:** 293 of 1,416 patients (ICU stay > 4 days),
-  post hoc analysis of a trial not designed for this question
+- **Residual confounding:** illness severity not directly measured; oral feeding days are only a proxy
+- **Exposure misclassification:** oral protein not recorded → total protein underestimated, especially in orally fed patients
+- **Low, skewed exposure:** 56% received no artificial protein, max ≈ 1.3 g/kg/day → no conclusions about high-dose protein
+- **Selection and power:** 293 of 1,416 patients (ICU stay \> 4 days), post hoc analysis of a trial not designed for this question
