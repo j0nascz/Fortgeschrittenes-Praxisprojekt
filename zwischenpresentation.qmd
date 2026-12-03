@@ -24,7 +24,7 @@ editor: source
 - The optimal protein intake during the acute phase remains controversial.
 
 |   | Original study: SUSTAIN CSX | Our project: post hoc analysis |
-|------------------|----------------------------|---------------------------|
+|----|----|----|
 | **Design** | Multicenter, randomized, double-blind, placebo-controlled(2015-2021) | Observational secondary analysis of the trial data |
 | **Focus** | High-dose selenium in cardiac surgery patients | Protein intake and subsequent AKI |
 | **Population** | Cardiac surgery patients | ICU stay \>= 4 days, no kidney failure before surgery |
@@ -108,13 +108,6 @@ Protein intake was not randomized. Several factors may influence both protein ad
 ![](figures/311_logistic_regression_unadjusted.png){.r-stretch fig-align="center"}
 
 ## Odds Ratio Interpretation {.smaller}
-
-**Logistic model** (Z = confounders):
-
-$$
-\log\left(\frac{P(\text{AKI}=1 \mid X)}{1-P(\text{AKI}=1 \mid X)}\right)
-= \beta_0 + \beta_1 X + \boldsymbol{\gamma}^\top \mathbf{Z}
-$$
 
 ::::: columns
 ::: {.column width="50%"}
