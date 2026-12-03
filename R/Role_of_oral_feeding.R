@@ -78,17 +78,28 @@ comparison$Strategy <- factor(comparison$Strategy, levels = strategies)
 
 
 # -----------------------------------------------------------------------------
-# 3) Figure: comparison (forest plot)
+# 3) Figure: comparison (forest plot) with OR (95% CI) printed on the right
 # -----------------------------------------------------------------------------
+# Unit of the odds ratio: 1 = per 1 g/kg/day.
+# Set to 0.1 to show the OR per 0.1 g/kg/day, as in the other forest plots.
+per <- 1
+comparison[c("OR", "lower", "upper")] <- comparison[c("OR", "lower", "upper")]^per
+
+comparison$Label <- sprintf("%.2f (%.2f-%.2f)", comparison$OR, comparison$lower, comparison$upper)
+label_x <- max(comparison$upper) * 1.4   # x position of the text column
+
 p_comparison <- ggplot(comparison, aes(x = OR, y = Analysis, colour = Strategy)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
   geom_errorbarh(aes(xmin = lower, xmax = upper), height = 0.25,
-                 position = position_dodge(width = 0.5)) +
-  geom_point(size = 3.5, position = position_dodge(width = 0.5)) +
-  scale_x_log10() +
+                 position = position_dodge(width = 0.6)) +
+  geom_point(size = 3.5, position = position_dodge(width = 0.6)) +
+  geom_text(aes(x = label_x, label = Label), hjust = 0, size = 5,
+            position = position_dodge(width = 0.6), show.legend = FALSE) +
+  scale_x_log10(expand = expansion(mult = c(0.05, 0.45))) +
   scale_colour_manual(values = c(col_red, col_blue)) +
   guides(colour = guide_legend(nrow = 2)) +
-  labs(x = "Odds ratio of protein intake per 1 g/kg (95% CI, log scale)", y = NULL, colour = NULL) +
+  labs(x = sprintf("Odds ratio per %s g/kg/day protein (95%% CI, log scale)", format(per)),
+       y = NULL, colour = NULL) +
   theme(legend.position = "bottom")
 
 print(p_comparison)
