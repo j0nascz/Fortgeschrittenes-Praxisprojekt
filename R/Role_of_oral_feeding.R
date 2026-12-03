@@ -82,11 +82,14 @@ comparison$Strategy <- factor(comparison$Strategy, levels = strategies)
 # -----------------------------------------------------------------------------
 # Unit of the odds ratio: 1 = per 1 g/kg/day.
 # Set to 0.1 to show the OR per 0.1 g/kg/day, as in the other forest plots.
-per <- 1
+per <- 0.1
 comparison[c("OR", "lower", "upper")] <- comparison[c("OR", "lower", "upper")]^per
 
 comparison$Label <- sprintf("%.2f (%.2f-%.2f)", comparison$OR, comparison$lower, comparison$upper)
-label_x <- max(comparison$upper) * 1.4   # x position of the text column
+
+# x position of the text column: a bit to the right of the widest CI (on the log scale)
+rng_log <- range(log(c(comparison$lower, comparison$upper)))
+label_x <- exp(rng_log[2] + 0.15 * diff(rng_log))
 
 p_comparison <- ggplot(comparison, aes(x = OR, y = Analysis, colour = Strategy)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
