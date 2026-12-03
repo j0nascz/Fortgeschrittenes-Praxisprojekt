@@ -24,7 +24,7 @@ editor: source
 - The optimal protein intake during the acute phase remains controversial.
 
 |   | Original study: SUSTAIN CSX | Our project: post hoc analysis |
-|----------------|-----------------------------|----------------------------|
+|------------------|----------------------------|---------------------------|
 | **Design** | Multicenter, randomized, double-blind, placebo-controlled(2015-2021) | Observational secondary analysis of the trial data |
 | **Focus** | High-dose selenium in cardiac surgery patients | Protein intake and subsequent AKI |
 | **Population** | Cardiac surgery patients | ICU stay \>= 4 days, no kidney failure before surgery |
@@ -53,7 +53,7 @@ editor: source
 - Oral feeding as a marker of illness severity
 :::
 
-## Right Skewed Protein Intake {.smaller}
+## Most patients received little or no supplemental protein {.smaller}
 
 ![](figures/protein_density.png){.r-stretch fig-align="center"}
 
@@ -63,9 +63,11 @@ editor: source
 165 of 293 patients had zero artificial protein on days 1-4. The rest is spread thinly up to about 1.3 g/kg/day, so the distribution is very right-skewed. Protein is modelled per 0.1 g/kg/day.
 :::
 
-## Study Population: AKI and ICU Mortality {.smaller}
+## One in four patients developed AKI {.smaller}
 
 ![](figures/patient_table.png){fig-align="center" width="90%"}
+
+*Patients that died without developing AKI introduce **Competing risk** : an event that prevents the outcome of interest from occurring.*
 
 ## Potential Confounders {.smaller}
 
@@ -80,15 +82,15 @@ Protein intake was not randomized. Several factors may influence both protein ad
 
 **Goal:** identify confounding pathways and guide statistical adjustment.
 
-## Confounders: Association with Protein and AKI {.smaller}
+## Oral feeding shows the strongest correlations with protein intake and AKI {.smaller}
 
 ![](figures/confounders_eda.png){.r-stretch fig-align="center"}
 
-## Causal Assumptions (DAG) {.smaller}
+## Unmeasured illness severity may confound the protein–AKI association {.smaller}
 
 ![](figures/dag_clean.png){.r-stretch fig-align="center"}
 
-## Oral Feeding as a Marker of Illness Severity {.smaller}
+## More oral feeding days are associated with lower AKI and ICU mortality rates {.smaller}
 
 ![](figures/aki_death_by_oral_feeding.png){.r-stretch fig-align="center"}
 
