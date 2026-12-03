@@ -1,5 +1,5 @@
 # =============================================================================
-# 03_oral_feeding.R
+# Role_of_oral_feeding.R
 # Role of oral feeding
 #
 # The days on exclusive oral feeding (days 1-4) are a marker of clinical
@@ -10,98 +10,55 @@
 # results for protein intake.
 #
 # Run from the project root (open Fortgeschrittenes-Praxisprojekt.Rproj first).
-# Figures are saved to figures/.
+# Figures are saved to figures/ (no plot titles: the slide title says it).
+# Packages, helpers and data come from R/helpers.R and R/data_prep.R.
 # =============================================================================
 
-library(haven)
-library(logistf)
-library(ggplot2)
-
-dir.create("figures", showWarnings = FALSE)
-
-theme_set(theme_minimal(base_size = 16))
-
-save_slide <- function(plot, name, width = 10, height = 6.5) {
-  ggsave(file.path("figures", paste0(name, ".png")), plot,
-         width = width, height = height, dpi = 300, bg = "white")
-}
-
-col_blue <- "#1f4e79"
-col_red  <- "#c0504d"
+source("R/helpers.R")
+source("R/data_prep.R")
 
 
 # -----------------------------------------------------------------------------
-# 1) Data
+# 1) Figure: AKI and death by days on oral feeding
 # -----------------------------------------------------------------------------
-daten <- read_sav("data/raw/Datenbank_Praktikum_FINAL.sav")
-
-# Helper: "Yes"/1 -> 1, "No"/0 -> 0, NA stays NA
-to01 <- function(x) {
-  x <- as.character(as_factor(x))
-  ifelse(is.na(x), NA, ifelse(x %in% c("Yes", "yes", "1", "Ja", "ja"), 1, 0))
-}
-
-daten$AKI_new           <- to01(daten$modified_new_AKI_any_day_after_day4)  # Primary outcome
-daten$AKI_on_day_5_or_6 <- to01(daten$modified_new_AKI_on_day_5_or_6)       # Secondary outcome
-daten$AKI_worst         <- to01(daten$AKI_any_sensitivity_worst_case)       # Worst case
-daten$died              <- to01(daten$died_in_ICU)
-
-
-# -----------------------------------------------------------------------------
-# 2) Figure: AKI and death by days on oral feeding
-# -----------------------------------------------------------------------------
-oral_long <- do.call(rbind, lapply(split(daten, daten$days_onexclusive_oral_feeding), function(g) {
-  aki <- binom.test(sum(g$AKI_new, na.rm = TRUE), sum(!is.na(g$AKI_new)))$conf.int
-  dth <- binom.test(sum(g$died,    na.rm = TRUE), sum(!is.na(g$died)))$conf.int
-  rbind(
-    data.frame(Days = g$days_onexclusive_oral_feeding[1], Outcome = "New AKI",
-               Proportion = mean(g$AKI_new, na.rm = TRUE), lower = aki[1], upper = aki[2]),
-    data.frame(Days = g$days_onexclusive_oral_feeding[1], Outcome = "Death in ICU",
-               Proportion = mean(g$died, na.rm = TRUE), lower = dth[1], upper = dth[2]))
+oral_long <- do.call(rbind, lapply(split(dat, dat$days_onexclusive_oral_feeding), function(g) {
+  data.frame(
+    Days       = g$days_onexclusive_oral_feeding[1],
+    Outcome    = c("New AKI", "Death in ICU"),
+    Proportion = c(mean(g$AKI_new, na.rm = TRUE), mean(g$died, na.rm = TRUE)))
 }))
+
+oral_long$Outcome <- factor(oral_long$Outcome, levels = c("Death in ICU", "New AKI"))
+
+# Group sizes for the x-axis labels
+n_by_day <- table(dat$days_onexclusive_oral_feeding)
+x_labs   <- paste0(names(n_by_day), "\n(n = ", as.integer(n_by_day), ")")
 
 p_oral_outcomes <- ggplot(oral_long, aes(x = factor(Days), y = Proportion, fill = Outcome)) +
   geom_col(position = position_dodge(0.8), width = 0.7, alpha = 0.85) +
-  scale_y_continuous(labels = scales::percent) +
+  scale_x_discrete(labels = x_labs) +
+  scale_y_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.05))) +
   scale_fill_manual(values = c("New AKI" = col_blue, "Death in ICU" = col_red)) +
-  labs(x = "Days on exclusive oral feeding (days 1–4)", y = "Proportion of patients", fill = NULL,
-       title = "AKI and death by days on oral feeding") +
-  theme(legend.position = "bottom")
+  labs(x = "Days on exclusive oral feeding (days 1–4)", y = "Proportion of patients", fill = NULL) +
+  theme(legend.position = "bottom",
+        panel.grid.major.x = element_blank())
 
 print(p_oral_outcomes)
-save_slide(p_oral_outcomes, "aki_death_by_oral_feeding")
+save_slide(p_oral_outcomes, "aki_death_by_oral_feeding", width = 11, height = 5.5)
 
 
 # -----------------------------------------------------------------------------
-# 3) Comparison: not adjusted vs. adjusted for oral feeding
+# 2) Comparison: not adjusted vs. adjusted for oral feeding
 #    If the two estimates differ clearly, oral feeding (or the clinical
 #    condition behind it) explains the association between protein intake
 #    and AKI.
+#    cov_full, cov_small and fit_or() come from R/helpers.R.
 # -----------------------------------------------------------------------------
-cov_full  <- "log(EuroScore2) + BMI + Duration_of_cardiopulmonary_bypass_minutes + SBP"
-cov_small <- "log(EuroScore2) + Duration_of_cardiopulmonary_bypass_minutes"   # for Firth (few events)
-
-fit_or <- function(outcome, expo, cov, oral, data, firth = FALSE) {
-  rhs <- paste(expo, cov, sep = " + ")
-  if (oral) rhs <- paste(rhs, "days_onexclusive_oral_feeding", sep = " + ")
-  f <- as.formula(paste(outcome, "~", rhs))
-  if (firth) {
-    m <- logistf(f, data = data)
-    i <- which(names(coef(m)) == expo)
-    c(OR = unname(exp(coef(m)[i])), lower = unname(exp(m$ci.lower[i])),
-      upper = unname(exp(m$ci.upper[i])))
-  } else {
-    m  <- glm(f, family = binomial, data = data)
-    ci <- exp(confint.default(m)[expo, ])
-    c(OR = unname(exp(coef(m)[expo])), lower = unname(ci[1]), upper = unname(ci[2]))
-  }
-}
-
 analyses <- list(
-  list(name = "Primary: new AKI after day 4",      outcome = "AKI_new",           expo = "Protein_intake__d1_4",          firth = FALSE),
-  list(name = "Secondary: AKI on day 5 or 6",      outcome = "AKI_on_day_5_or_6", expo = "Protein_intake__d1_4",          firth = TRUE),
-  list(name = "Worst case: AKI or death",          outcome = "AKI_worst",         expo = "Protein_intake__d1_4",          firth = FALSE),
-  list(name = "Exposure: protein intake on day 4", outcome = "AKI_new",           expo = "Protein_intake_per_kg_on_day4", firth = FALSE)
+  list(name = "Primary: new AKI after day 4",                   outcome = "AKI_new",           expo = "Protein_intake__d1_4",          firth = FALSE),
+  list(name = "Secondary: AKI on day 5 or 6",                   outcome = "AKI_on_day_5_or_6", expo = "Protein_intake__d1_4",          firth = TRUE),
+  list(name = "Worst case: AKI or death",                       outcome = "AKI_worst",         expo = "Protein_intake__d1_4",          firth = FALSE),
+  list(name = "Primary outcome, protein intake on day 4 only",  outcome = "AKI_new",           expo = "Protein_intake_per_kg_on_day4", firth = FALSE)
 )
 
 strategies <- c("Not adjusted for oral feeding",
@@ -111,9 +68,9 @@ comparison <- do.call(rbind, lapply(analyses, function(a) {
   cov_all <- if (a$firth) cov_small else cov_full
   rbind(
     data.frame(Analysis = a$name, Strategy = strategies[1],
-               t(fit_or(a$outcome, a$expo, cov_all, FALSE, daten, a$firth)), check.names = FALSE),
+               t(fit_or(a$outcome, a$expo, cov_all, FALSE, dat, a$firth)), check.names = FALSE),
     data.frame(Analysis = a$name, Strategy = strategies[2],
-               t(fit_or(a$outcome, a$expo, cov_all, TRUE, daten, a$firth)), check.names = FALSE)
+               t(fit_or(a$outcome, a$expo, cov_all, TRUE, dat, a$firth)), check.names = FALSE)
   )
 }))
 comparison$Analysis <- factor(comparison$Analysis, levels = rev(sapply(analyses, `[[`, "name")))
@@ -121,7 +78,7 @@ comparison$Strategy <- factor(comparison$Strategy, levels = strategies)
 
 
 # -----------------------------------------------------------------------------
-# 4) Figure: comparison (forest plot)
+# 3) Figure: comparison (forest plot)
 # -----------------------------------------------------------------------------
 p_comparison <- ggplot(comparison, aes(x = OR, y = Analysis, colour = Strategy)) +
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
@@ -131,13 +88,11 @@ p_comparison <- ggplot(comparison, aes(x = OR, y = Analysis, colour = Strategy))
   scale_x_log10() +
   scale_colour_manual(values = c(col_red, col_blue)) +
   guides(colour = guide_legend(nrow = 2)) +
-  labs(x = "Odds ratio of protein intake per 1 g/kg (95% CI, log scale)", y = NULL, colour = NULL,
-       title = "Effect of oral feeding on the protein–AKI association") +
+  labs(x = "Odds ratio of protein intake per 1 g/kg (95% CI, log scale)", y = NULL, colour = NULL) +
   theme(legend.position = "bottom")
 
 print(p_comparison)
-save_slide(p_comparison, "oral_feeding_comparison", width = 11, height = 7)
+save_slide(p_comparison, "oral_feeding_comparison", width = 11, height = 6)
 
 
 message("Done. Figures saved in: ", normalizePath("figures"))
-

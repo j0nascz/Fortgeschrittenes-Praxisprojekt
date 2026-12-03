@@ -1,0 +1,25 @@
+/* Smaller slide titles so the plots get more space */
+.reveal .slides section h2 {
+  font-size: 1.2em !important;
+  margin-bottom: 0.2em !important;
+}
+
+/* One-line takeaway under a plot */
+.reveal .slides section .takeaway {
+  font-size: 0.6em;
+  font-weight: bold;
+}
+
+.section-agenda {
+  font-size: 0.7em;
+  color: #666;
+  margin-top: 1.2em;
+}
+.section-agenda ul {
+  list-style: none;
+  padding-left: 0;
+}
+.section-agenda li::before {
+  content: "→ ";
+  color: #999;
+}
